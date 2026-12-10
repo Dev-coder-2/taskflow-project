@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow is a simple task management dashboard to plan, track and complete your work.">
+  <title>TaskFlow — Manage your work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✓</span> taskflow</a>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="all"><span>▦</span> All tasks <b id="allCount">0</b></button>
+      <button class="nav-item" data-view="today"><span>◷</span> Due today</button>
+      <button class="nav-item" data-view="completed"><span>✓</span> Completed</button>
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">DK</div>
+        <div><strong>My workspace</strong><small>Personal account</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h1 id="pageTitle">All tasks</h1></div>
+        <div class="top-actions"><span class="today-date" id="todayDate"></span><button class="primary-btn" id="openAdd">＋ New task</button></div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow light">MAKE TODAY COUNT</p><h2>One step at a time.</h2><p>Keep your priorities clear and your momentum going.</p></div>
+        <div class="welcome-icon">✦</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon purple">▦</span><p>Total tasks</p><strong id="totalStat">0</strong><small>Across your workspace</small></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><p>In progress</p><strong id="progressStat">0</strong><small>Work in motion</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="doneStat">0</strong><small>Tasks finished</small></article>
+      </section>
+
+      <section class="task-section">
+        <div class="section-head"><div><h2>Tasks</h2><p>Manage your work and stay on track.</p></div>
+          <div class="filters"><input id="searchInput" type="search" placeholder="⌕  Search tasks..." aria-label="Search tasks">
+            <select id="priorityFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+          </div>
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty-state" id="emptyState"><div>✧</div><h3>No tasks here yet</h3><p>Add a task to get your workspace moving.</p><button class="primary-btn" id="emptyAdd">＋ Create your first task</button></div>
+      </section>
+      <footer>Built with HTML, CSS and JavaScript <span>·</span> Your tasks are saved in this browser</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">TASK DETAILS</span><h2 id="dialogTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Task name<input id="taskName" maxlength="90" required placeholder="e.g. Prepare project presentation"></label>
+      <label>Description <span class="optional">Optional</span><textarea id="taskDescription" rows="3" maxlength="240" placeholder="Add a few details..."></textarea></label>
+      <div class="form-row"><label>Due date<input id="taskDate" type="date"></label><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
